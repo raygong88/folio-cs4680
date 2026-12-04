@@ -31,8 +31,8 @@ Use Google's Antigravity CLI (`agy`) for the planner and reviewer. Install it in
 
 Each [role card](roles) specifies inputs, outputs and acceptance criteria. The shared [workflow contract](workflow.md) makes stage ownership explicit. The model returns filenames and Markdown as structured JSON. The driver validates keys, writes complete files, then creates the corresponding marker. The reviewer must return a concrete change request before the editor issues the second version. Subsequent approval gates can send that version back again. A limit of four revisions surfaces unresolved disputes. Each model call starts fresh with the role card, request, task and relevant prior-stage outputs.
 
-## Run provenance
-The archived Markdown evidence was produced by four separate ChatGPT Work agents and an isolated single-prompt baseline. The live demonstration below records a separate run of Kyoto Desk in Herdr, using Codex and Antigravity CLI. Its outputs are visible in the recording.
+## Archived example and live demo
+The files in `evidence/` and `comparison.md` document an earlier run of the same brief. The video shows a separate Herdr session with Codex and Antigravity CLI. The review feedback differs between the two runs.
 
 ## Demo and submission
 Watch the [1 minute 56 second Herdr demonstration](demo/KyotoDesk_Demo.mp4) to see the four role terminals, review and revision, final itinerary and single-prompt comparison. Submit the video link and project directory link using the [course Google Form](https://forms.gle/nMHp5owwYidszwt58). The deadline is listed in Canvas.
