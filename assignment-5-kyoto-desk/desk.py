@@ -29,10 +29,12 @@ def ask(tool, prompt):
             out = Path(folder) / "reply"
             args = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "-s",
                     "read-only", "-o", str(out), "-"]
+        elif tool == "gemini":
+            args = ["gemini", "-p", prompt, "--output-format", "text"]
         else:
             args = ["claude", "-p", "--tools", "", "--output-format", "text",
                     "--no-session-persistence"]
-        result = subprocess.run(args, cwd=folder, input=prompt, text=True,
+        result = subprocess.run(args, cwd=folder, input="" if tool == "gemini" else prompt, text=True,
                                 stdout=subprocess.PIPE, timeout=600, check=True)
         reply = out.read_text() if tool == "codex" else result.stdout
         if not reply.strip():
@@ -132,10 +134,10 @@ def work(run, role):
     raise RuntimeError("Review limit reached without approval. See versioned feedback.")
 
 
-def launch():
+def launch(partner):
     if not os.environ.get("HERDR_WORKSPACE_ID"):
         raise SystemExit("Open herdr in the project folder, then run this command in its first terminal.")
-    for tool in ["herdr", "codex", "claude"]:
+    for tool in ["herdr", "codex", partner]:
         if not shutil.which(tool):
             raise SystemExit("Install and sign in where applicable: " + tool)
     run = ROOT / "runs" / ("session-" + uuid4().hex[:10])
@@ -145,7 +147,7 @@ def launch():
         response = subprocess.check_output(["herdr", "tab", "create", "--workspace",
                     os.environ["HERDR_WORKSPACE_ID"], "--cwd", str(ROOT), "--label", role, "--no-focus"], text=True)
         pane = json.loads(response)["result"]["root_pane"]["pane_id"]
-        cmd = shlex.join([sys.executable, str(ROOT / "desk.py"), "worker", role, str(run)])
+        cmd = shlex.join([sys.executable, str(ROOT / "desk.py"), "worker", role, str(run), "--partner", partner])
         subprocess.run(["herdr", "pane", "run", pane, cmd], check=True)
     run_worker(run, "coordinator")
 
@@ -161,14 +163,18 @@ def run_worker(run, role):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="mode", required=True)
-    sub.add_parser("launch", help="Start four roles inside the current Herdr workspace")
+    launch_parser = sub.add_parser("launch", help="Start four roles inside the current Herdr workspace")
     sub.add_parser("baseline", help="Send the unchanged request to a fresh single Codex session")
     w = sub.add_parser("worker")
     w.add_argument("role", choices=TOOLS)
     w.add_argument("run", type=Path)
+    for parser in (launch_parser, w):
+        parser.add_argument("--partner", choices=("claude", "gemini"), default="claude")
     args = cli.parse_args()
+    if args.mode in ("launch", "worker"):
+        TOOLS.update(planner=args.partner, reviewer=args.partner)
     if args.mode == "launch":
-        launch()
+        launch(args.partner)
     elif args.mode == "worker":
         run_worker(args.run.resolve(), args.role)
     else:
