@@ -1,0 +1,6 @@
+Plan a journey for two adults from Shinjuku via Kawaguchiko and Mishima to Kyoto. Use only the classroom timetable below. Give a primary itinerary and a fallback if the travelers miss their primary bus at Kawaguchiko. Calculate the time at the lake, each transfer at Mishima, arrival margin, and total fare for two on each route. Explain when to use the fallback and what to do if both buses are missed. Travelers may leave Shinjuku at or after 08:00, need at least 120 minutes at the lake and 15 minutes at Mishima, and must reach Kyoto by 18:00. Choose the earliest feasible primary arrival. Give a concise traveler-facing answer in English.
+
+Classroom simulation only. Times are local on the same day. The rows are the complete service list for this exercise. Fares are per person per leg. Do not treat these times or fares as real services. For this exercise both bus options and trains have available seats, and changes incur no penalty. Unused legs are not charged.
+Shinjuku -> Kawaguchiko: R1 07:45-09:40 JPY 4,100; R2 08:10-10:05 JPY 4,100.
+Kawaguchiko -> Mishima: B1 11:55-13:25 JPY 2,400; B2 12:15-13:55 JPY 2,400; B3 13:10-14:50 JPY 2,600.
+Mishima -> Kyoto: K1 14:05-16:15 JPY 10,900; K2 14:15-16:35 JPY 11,200; K3 15:00-17:05 JPY 10,900; K4 15:10-17:40 JPY 11,500.
