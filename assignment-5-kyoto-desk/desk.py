@@ -29,12 +29,12 @@ def ask(tool, prompt):
             out = Path(folder) / "reply"
             args = ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "-s",
                     "read-only", "-o", str(out), "-"]
-        elif tool == "gemini":
-            args = ["gemini", "-p", prompt, "--output-format", "text"]
+        elif tool in ("gemini", "agy"):
+            args = [tool, "-p", prompt, "--output-format", "text"]
         else:
             args = ["claude", "-p", "--tools", "", "--output-format", "text",
                     "--no-session-persistence"]
-        result = subprocess.run(args, cwd=folder, input="" if tool == "gemini" else prompt, text=True,
+        result = subprocess.run(args, cwd=folder, input="" if tool in ("gemini", "agy") else prompt, text=True,
                                 stdout=subprocess.PIPE, timeout=600, check=True)
         reply = out.read_text() if tool == "codex" else result.stdout
         if not reply.strip():
@@ -169,7 +169,7 @@ if __name__ == "__main__":
     w.add_argument("role", choices=TOOLS)
     w.add_argument("run", type=Path)
     for parser in (launch_parser, w):
-        parser.add_argument("--partner", choices=("claude", "gemini"), default="claude")
+        parser.add_argument("--partner", choices=("claude", "gemini", "agy"), default="claude")
     args = cli.parse_args()
     if args.mode in ("launch", "worker"):
         TOOLS.update(planner=args.partner, reviewer=args.partner)

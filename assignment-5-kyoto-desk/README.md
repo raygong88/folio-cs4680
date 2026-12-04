@@ -18,8 +18,8 @@ This original terminal becomes the coordinator. The launcher opens planner, edit
 
 Run `python3 desk.py baseline` separately for a new one-prompt comparison. It starts a fresh Codex process in a temporary directory and sends only the unchanged brief. Its output is saved under `runs/`. Model outputs can vary. The shipped comparison refers specifically to the included run. The verifier's thresholds and expected outputs are specific to the supplied exercise.
 
-## Run with Gemini CLI and Codex
-Install Gemini CLI in the same Ubuntu environment, authenticate, and verify that `gemini -p "Reply only OK"` succeeds. In the first Herdr terminal run `python3 desk.py launch --partner gemini`. Each worker receives the selected tool explicitly. Codex coordinates and edits; Gemini plans and reviews. The client brief and release criteria are unchanged.
+## Run with a personal Google account and Codex
+Use Google's Antigravity CLI (`agy`) for the planner and reviewer. Install it in Ubuntu with `curl -fsSL https://antigravity.google/cli/install.sh | bash`, launch `agy` and complete Google sign-in. In a shell, check `agy -p "Reply only OK"` and `codex exec "Reply only OK"`. Start Herdr in this folder and run `python3 desk.py launch --partner agy` in its first terminal. Codex coordinates and edits. Each worker receives the selected tool explicitly. The older `--partner gemini` option is retained for accounts with supported legacy access.
 
 ## Team and prompt design
 | Role | Tool in Herdr launcher | Decision | Handoff |
